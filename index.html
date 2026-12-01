@@ -140,17 +140,17 @@
       <h1 class="sr">Beliyona</h1>
       <img class="wordmark" src="assets/beliyona-wordmark.png" alt="Beliyona" width="879" height="250">
       <p class="lede">Party games and video tools, <em>made with care.</em></p>
-      <div class="hero-actions" id="heroActions"></div>
+      <div class="hero-actions" id="heroActions"><a class="btn solid" href="#hype">HYPE</a><a class="btn line" href="#panda">Panda Studio</a></div>
     </div>
   </section>
 
-  <div id="showcases"></div>
+  <div id="showcases"><section class="showcase" id="hype" aria-labelledby="t-hype"><div class="wrap"><div class="setting"><div class="stage"><span class="gem" aria-hidden="true"><span class="bezel"></span><span class="stone"></span><span class="table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-13 8 8z"></path><path d="M14 4l1 2M19 6l-2 1M20 11h-2"></path></svg></span></span></div><div><p class="kind">Party games</p><h2 id="t-hype">HYPE</h2><p class="pitch">Turn every phone in the room into part of the party.</p><ul class="points"><li>Charades, Taboo, trivia, truth or dare and more, played on your own phones</li><li>A wishes wall that scrolls live on the big screen</li><li>Guests scan one code to join. Nobody installs an app</li></ul><div class="actions"><a class="btn solid" href="https://hype.beliyona.com">Play HYPE</a><a class="btn line" href="https://hype.beliyona.com/events.html">Plan a party</a><span class="where">hype.beliyona.com</span></div><p class="note"><b>This December.</b> Planning an office party? Office mode keeps every game work-safe, with live trivia about your team and a leaderboard on the projector.</p></div></div></div></section><section class="showcase flip" id="panda" aria-labelledby="t-panda"><div class="wrap"><div class="setting"><div class="stage"><span class="gem" aria-hidden="true"><span class="bezel"></span><span class="stone"></span><span class="table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg></span></span></div><div><p class="kind">Video studio</p><h2 id="t-panda">Panda Studio</h2><p class="pitch">Make animated explainer videos and reels without editing software.</p><ul class="points"><li>Ready-made templates for business, kids, quizzes, stories and infographics</li><li>Characters you can design yourself, with free voices</li><li>Runs in your browser and works offline. Your work stays on your computer</li></ul><div class="actions"><a class="btn solid" href="https://pandastudio.beliyona.com">Open Panda Studio</a><span class="where">pandastudio.beliyona.com</span></div></div></div></div></section></div>
 
   <section class="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <h2 id="contactTitle">Questions, orders or a party to plan?</h2>
       <p>Write to us and a real person replies.</p>
-      <a class="btn line" id="contactLink" href="#">Email Beliyona</a>
+      <a class="btn line" id="contactLink" href="mailto:hello@hype.beliyona.com">Email Beliyona</a>
     </div>
   </section>
 </main>
@@ -163,71 +163,9 @@
 </footer>
 
 <script>
-/* ============================================================
-   EDIT HERE. Each project below becomes one large section.
-   To add a project when it goes live, copy a block, change the
-   words and the url, and pick an icon from ICONS.
-   note is optional (a short gold-edged message under the points).
-   ============================================================ */
-const CONTACT_EMAIL = "hello@hype.beliyona.com";
-
-const PROJECTS = [
-  {
-    id: "hype",
-    kind: "Party games",
-    name: "HYPE",
-    pitch: "Turn every phone in the room into part of the party.",
-    points: [
-      "Charades, Taboo, trivia, truth or dare and more, played on your own phones",
-      "A wishes wall that scrolls live on the big screen",
-      "Guests scan one code to join. Nobody installs an app"
-    ],
-    note: { title: "This December", text: "Planning an office party? Office mode keeps every game work-safe, with live trivia about your team and a leaderboard on the projector." },
-    url: "https://hype.beliyona.com",
-    action: "Play HYPE",
-    second: { url: "https://hype.beliyona.com/events.html", action: "Plan a party" },
-    icon: "party"
-  },
-  {
-    id: "panda",
-    kind: "Video studio",
-    name: "Panda Studio",
-    pitch: "Make animated explainer videos and reels without editing software.",
-    points: [
-      "Ready-made templates for business, kids, quizzes, stories and infographics",
-      "Characters you can design yourself, with free voices",
-      "Runs in your browser and works offline. Your work stays on your computer"
-    ],
-    url: "https://pandastudio.beliyona.com",
-    action: "Open Panda Studio",
-    icon: "film"
-  }
-];
-
-/* Line icons drawn for this page (no emoji). 24 x 24, stroke only. */
-const ICONS = {
-  party:'<path d="M4 20l5-13 8 8z"/><path d="M14 4l1 2M19 6l-2 1M20 11h-2"/>',
-  film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'
-};
-
-/* ---------- Rendering (no need to edit below) ---------- */
-function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function host(u){try{return new URL(u).hostname;}catch(e){return '';}}
-function showcase(p,i){
-  return '<section class="showcase'+(i%2?' flip':'')+'" id="'+esc(p.id)+'" aria-labelledby="t-'+esc(p.id)+'"><div class="wrap"><div class="setting">'+
-    '<div class="stage"><span class="gem" aria-hidden="true"><span class="bezel"></span><span class="stone"></span><span class="table">'+icon(p.icon)+'</span></span></div>'+
-    '<div><p class="kind">'+esc(p.kind)+'</p><h2 id="t-'+esc(p.id)+'">'+esc(p.name)+'</h2><p class="pitch">'+esc(p.pitch)+'</p>'+
-    '<ul class="points">'+p.points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
-    '<div class="actions"><a class="btn solid" href="'+esc(p.url)+'">'+esc(p.action)+'</a>'+
-    (p.second?'<a class="btn line" href="'+esc(p.second.url)+'">'+esc(p.second.action)+'</a>':'')+
-    '<span class="where">'+esc(host(p.url))+'</span></div>'+
-    (p.note?'<p class="note"><b>'+esc(p.note.title)+'.</b> '+esc(p.note.text)+'</p>':'')+
-    '</div></div></div></section>';
-}
-document.getElementById('showcases').innerHTML=PROJECTS.map(showcase).join('');
-document.getElementById('heroActions').innerHTML=PROJECTS.map((p,i)=>'<a class="btn '+(i?'line':'solid')+'" href="#'+esc(p.id)+'">'+esc(p.name)+'</a>').join('');
-document.getElementById('contactLink').href='mailto:'+CONTACT_EMAIL;
+/* Projects are plain HTML above so search engines can read them.
+   To add a project, copy one <section class="showcase"> block inside #showcases,
+   change the words and links, and add "flip" to every second section's class. */
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>
