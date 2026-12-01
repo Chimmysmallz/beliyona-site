@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beliyona.com/sitemap.xml
